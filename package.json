@@ -1,0 +1,22 @@
+{
+  "name": "robo-call-api",
+  "version": "1.0.0",
+  "description": "Simple AWS SAM API Gateway for appointment management",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "keywords": [
+    "aws",
+    "sam",
+    "api-gateway",
+    "lambda",
+    "appointments"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

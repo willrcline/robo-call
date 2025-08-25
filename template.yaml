@@ -1,0 +1,43 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  robo-call
+  
+  Simple API Gateway with tool call endpoints
+
+Globals:
+  Function:
+    Timeout: 3
+    MemorySize: 128
+
+Resources:
+  ToolCallHandler:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: app.lambdaHandler
+      Runtime: nodejs18.x
+      Architectures:
+        - x86_64
+      Events:
+        CreateAppointment:
+          Type: Api
+          Properties:
+            Path: /appointment/create
+            Method: post
+        GetAppointment:
+          Type: Api
+          Properties:
+            Path: /appointment/get
+            Method: get
+
+Outputs:
+  ToolCallAPI:
+    Description: "API Gateway endpoint URL for Prod stage for tool call handler"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
+  ToolCallHandler:
+    Description: "Tool call Lambda Function ARN"
+    Value: !GetAtt ToolCallHandler.Arn
+  ToolCallHandlerIamRole:
+    Description: "Implicit IAM Role created for tool call function"
+    Value: !GetAtt ToolCallHandlerRole.Arn
